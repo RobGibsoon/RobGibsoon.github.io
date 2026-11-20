@@ -1,0 +1,77 @@
+/* =========================================================
+   Design tokens: the ONLY place colours are defined.
+   To change the accent (e.g. pink → green), edit the 2 lines
+   under "ACCENT" below. Everything else follows.
+   ========================================================= */
+
+:root {
+  /* ---------- Palette (raw colours) ---------- */
+  --linen:    #F5EFE6;
+  --sand:     #E8DCC8;
+  --oat:      #C9B593;
+  --midnight: #0E1B36;
+  --harbor:   #1F335E;
+  --slate:    #6B7A99;   /* decorative only: fails AA as small text on beige */
+  --slate-ink:#525F7C;   /* accessible secondary text on Linen/Sand (≥4.7:1) */
+  --mist:     #A9B4CC;   /* secondary text in dark mode (≥6:1 on Midnight/Harbor) */
+
+  /* ---------- ACCENT: swap these two lines ---------- */
+  --accent:      #FF2D87;  /* Electric pink */
+  --accent-soft: #FFD1E4;  /* Blush */
+
+  /* Presets (all checked: Midnight text on accent ≥ 4.5:1)
+     Green:  --accent: #1FB57A; --accent-soft: #CDEFDF;
+     Blue:   --accent: #4C8DFF; --accent-soft: #D6E4FF;
+     Orange: --accent: #FF7A1A; --accent-soft: #FFE0C7;            */
+
+  /* ---------- Semantic tokens: light theme ---------- */
+  --bg:             var(--linen);
+  --surface:        var(--sand);
+  --surface-strong: var(--harbor);   /* dark feature sections */
+  --border:         var(--oat);
+  --text:           var(--midnight);
+  --text-muted:     var(--slate-ink);
+  --text-on-strong: var(--linen);
+
+  --cta-bg:         var(--accent);
+  --cta-text:       var(--midnight);   /* NOT white: white on pink is 3.5:1 and fails */
+  --highlight:      var(--accent);     /* underlines, markers, large display words only */
+  --tag-bg:         var(--accent-soft);
+  --tag-text:       var(--midnight);
+  --focus-ring:     var(--accent);
+}
+
+/* ---------- Dark theme ---------- */
+:root[data-theme="dark"] {
+  --bg:             var(--midnight);
+  --surface:        var(--harbor);
+  --surface-strong: var(--sand);       /* sections invert: light block on dark page */
+  --border:         #2E4373;
+  --text:           var(--linen);
+  --text-muted:     var(--mist);
+  --text-on-strong: var(--midnight);
+
+  --cta-bg:         var(--accent);
+  --cta-text:       var(--midnight);
+  --highlight:      var(--accent);
+  --tag-bg:         color-mix(in srgb, var(--accent) 22%, var(--midnight));
+  --tag-text:       var(--linen);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:             var(--midnight);
+    --surface:        var(--harbor);
+    --surface-strong: var(--sand);
+    --border:         #2E4373;
+    --text:           var(--linen);
+    --text-muted:     var(--mist);
+    --text-on-strong: var(--midnight);
+    --tag-bg:         color-mix(in srgb, var(--accent) 22%, var(--midnight));
+    --tag-text:       var(--linen);
+  }
+}
+
+/* Rule of thumb: never use --accent for body-size text on beige
+   (pink on Linen is only 3.1:1). Use it for fills, underlines,
+   big headline words (≥ 24px bold) and icons. */
