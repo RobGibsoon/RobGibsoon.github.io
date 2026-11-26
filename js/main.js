@@ -278,6 +278,19 @@
   window.addEventListener("resize", updateActive);
   updateActive();
 
+  /* ---------- hello in the browser console, for engineers who look ---------- */
+
+  if (C.console && window.console && console.log) {
+    var cs = getComputedStyle(root);
+    var accent = cs.getPropertyValue("--accent").trim();
+    var ink = cs.getPropertyValue("--cta-text").trim();
+    console.log(
+      "%c " + C.console.greeting + " ",
+      "background:" + accent + ";color:" + ink + ";font:700 16px/2 system-ui,sans-serif;border-radius:6px;padding:2px 8px"
+    );
+    console.log(C.console.lines.join("\n"));
+  }
+
   /* ---------- theme toggle ---------- */
 
   var toggle = doc.querySelector(".theme-toggle");

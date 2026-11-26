@@ -14,11 +14,22 @@ window.SITE_CONTENT = {
     homeLabel: "Robin Gibson, back to top",
     themeToDark: "Switch to dark theme",
     themeToLight: "Switch to light theme",
-    readMore: "Problem, approach, result",
+    readMore: "Problem, approach",
     problem: "Problem",
     whatIDid: "What I did",
     result: "Result",
     imagePending: "Diagram coming soon"
+  },
+
+  /* Shown only in the browser's dev-tools console. */
+  console: {
+    greeting: "Hi, engineer 👋",
+    lines: [
+      "Thanks for looking under the hood.",
+      "This site is plain HTML, CSS and vanilla JS: no framework, no build step.",
+      "Source: https://github.com/RobGibsoon/RobGibsoon.github.io",
+      "Say hi: https://linkedin.com/in/robin-gibson-281719226"
+    ]
   },
 
   nav: [
