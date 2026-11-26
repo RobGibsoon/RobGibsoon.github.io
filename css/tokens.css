@@ -16,10 +16,11 @@
   --mist:     #A9B4CC;   /* secondary text in dark mode (≥6:1 on Midnight/Harbor) */
 
   /* ---------- ACCENT: swap these two lines ---------- */
-  --accent:      #FF2D87;  /* Electric pink */
-  --accent-soft: #FFD1E4;  /* Blush */
+  --accent:      #7EA8FF;  /* Cornflower (Midnight on it: 7.2:1) */
+  --accent-soft: #DCE6FF;  /* Pale cornflower */
 
   /* Presets (all checked: Midnight text on accent ≥ 4.5:1)
+     Pink:   --accent: #FF2D87; --accent-soft: #FFD1E4;
      Green:  --accent: #1FB57A; --accent-soft: #CDEFDF;
      Blue:   --accent: #4C8DFF; --accent-soft: #D6E4FF;
      Orange: --accent: #FF7A1A; --accent-soft: #FFE0C7;            */
@@ -38,6 +39,10 @@
   --highlight:      var(--accent);     /* underlines, markers, large display words only */
   --tag-bg:         var(--accent-soft);
   --tag-text:       var(--midnight);
+  /* Accent word in big headlines. Cornflower TEXT on Linen is only ~2:1,
+     so in light mode it's a marker block behind Midnight text instead. */
+  --mark-bg:        var(--accent);
+  --mark-text:      var(--midnight);
   --focus-ring:     var(--accent);
 }
 
@@ -56,6 +61,8 @@
   --highlight:      var(--accent);
   --tag-bg:         color-mix(in srgb, var(--accent) 22%, var(--midnight));
   --tag-text:       var(--linen);
+  --mark-bg:        transparent;
+  --mark-text:      var(--accent);   /* Cornflower on Midnight: 7.2:1 */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -69,6 +76,8 @@
     --text-on-strong: var(--midnight);
     --tag-bg:         color-mix(in srgb, var(--accent) 22%, var(--midnight));
     --tag-text:       var(--linen);
+    --mark-bg:        transparent;
+    --mark-text:      var(--accent);
   }
 }
 

@@ -26,16 +26,17 @@ Goal: get a recruiter or hiring manager to think "I want to interview this perso
   - Take the design language only. No Figma logo, name, illustrations or their proprietary font.
 - Typeface: `Open Sauce One` for headlines and body (same font as my Canva thesis deck; SIL OFL). Self-host woff2 in `assets/fonts/`, `font-display: swap`, never a Google Fonts link. Weights: 400 body, 600/700 headlines. Fallback stack: `"Open Sauce One", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif`. Canva Sans (also in the deck) is proprietary to Canva and must never be used or shipped.
 - Colours: `css/tokens.css` is given and finished. Use only its semantic tokens (`--bg`, `--surface`, `--text`, `--cta-bg`, …) in `style.css`, never raw hex or palette names, so the accent can be swapped in one place.
-  - Accent colour is for fills, underlines, icons and big headline words. Never as body-size text on beige (fails contrast).
+  - Accent is cornflower `#7EA8FF` (palette: navy, cornflower, beige + supporting sand/harbor). Not pink.
+  - Accent colour is for fills, underlines, icons and big headline words. Never as text on beige (cornflower on Linen is ~2:1); in light mode headline accent words use the `--mark-bg` block behind navy text.
   - Text on accent buttons is `--cta-text` (Midnight), not white.
 
 ## Page structure (one scrolling page)
 1. Hero: photo, name, one-line positioning, 3 buttons (Download CV, LinkedIn, GitHub) + email.
 2. Highlights strip: 3–4 quick facts (degree, focus areas, a standout result).
-3. About: why tech, max 80 words.
-4. Featured projects (2–3): large card with image, one-line hook, 2–3 sentences (problem → what I did → result), tech tags, link if public.
-5. More projects: compact grid, image optional.
-6. Experience: timeline, each entry 1–2 lines focused on impact.
+3. Experience: timeline, each entry 1–2 lines focused on impact.
+4. About: why tech, max 80 words. TODO: hidden (commented out in index.html) until Robin writes it.
+5. Featured projects (2–3): large card with image, one-line hook, 2–3 sentences (problem → what I did → result), tech tags, link if public.
+6. More projects: compact grid, image optional.
 7. Skills: grouped lists (ML, systems, languages, tools). No progress bars or percentages.
 8. Contact footer.
 

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robin Gibson · ML engineer, ETH Zurich</title>
+  <meta name="description" content="ETH Zurich computer scientist who builds machine learning that works in the real world, from medical imaging research to cloud systems.">
+  <link rel="canonical" href="https://robgibsoon.github.io/">
+  <meta name="theme-color" content="#0E1B36">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://robgibsoon.github.io/">
+  <meta property="og:title" content="Robin Gibson · ML engineer, ETH Zurich">
+  <meta property="og:description" content="ETH Zurich computer scientist who builds machine learning that works in the real world, from medical imaging research to cloud systems.">
+  <meta property="og:image" content="https://robgibsoon.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Apply the saved theme before first paint (no flash). */
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+    document.documentElement.classList.add("js");
+  </script>
+  <link rel="preload" href="assets/fonts/open-sauce-one-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/open-sauce-one-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-text="ui.skipLink"></a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" data-aria="ui.homeLabel">RG</a>
+      <nav class="site-nav" data-aria="ui.navLabel">
+        <ul id="nav-list"></ul>
+      </nav>
+      <div class="header-actions">
+        <!-- Language toggle: stays hidden until content/de.js exists -->
+        <button class="pill pill--ghost lang-toggle" type="button" hidden>DE</button>
+        <button class="icon-btn theme-toggle" type="button" aria-pressed="false">
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow" data-text="hero.eyebrow"></p>
+          <h1 class="hero-name" data-text="hero.name"></h1>
+          <p class="hero-headline" data-rich="hero.headline"></p>
+          <p class="hero-subline" data-text="hero.subline"></p>
+          <div class="hero-actions" id="hero-actions"></div>
+          <p class="hero-status" data-text="hero.status"></p>
+        </div>
+        <figure class="hero-photo">
+          <img src="assets/img/portrait.webp" width="720" height="720" alt="" data-alt="hero.photoAlt" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section class="block block--strong highlights" aria-labelledby="highlights-h">
+      <div class="container">
+        <h2 class="visually-hidden" id="highlights-h" data-text="highlights.heading"></h2>
+        <ul class="highlight-list" id="highlight-list"></ul>
+      </div>
+    </section>
+
+    <section class="block block--surface" id="experience" aria-labelledby="experience-h">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="experience-h" data-text="experience.heading"></h2>
+          <p class="section-intro" data-text="experience.intro"></p>
+        </header>
+        <div class="timeline-groups" id="timeline"></div>
+      </div>
+    </section>
+
+    <!-- TODO: "Why tech" (About) is hidden until Robin writes his own text (max 80 words).
+         Copy lives in content/en.js → about. Uncomment to bring it back.
+    <section class="block about" aria-labelledby="about-h">
+      <div class="container about-grid">
+        <h2 class="section-title" id="about-h" data-text="about.heading"></h2>
+        <p class="about-text reveal">
+          <span class="about-lead" data-text="about.lead"></span>
+          <span class="about-body" data-text="about.body"></span>
+        </p>
+      </div>
+    </section>
+    -->
+
+    <section class="block" id="projects" aria-labelledby="featured-h">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="featured-h" data-text="featured.heading"></h2>
+          <p class="section-intro" data-text="featured.intro"></p>
+        </header>
+        <div class="featured-list" id="featured-list"></div>
+      </div>
+    </section>
+
+    <section class="block block--surface" data-nav="projects" aria-labelledby="more-h">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="more-h" data-text="more.heading"></h2>
+          <p class="section-intro" data-text="more.intro"></p>
+        </header>
+        <div class="project-grid" id="more-grid"></div>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-h">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" id="skills-h" data-text="skills.heading"></h2>
+        </header>
+        <div class="skill-grid" id="skill-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="block block--strong contact" id="contact" aria-labelledby="contact-h">
+    <div class="container">
+      <h2 class="contact-title" id="contact-h" data-text="contact.heading"></h2>
+      <div class="contact-actions" id="contact-actions"></div>
+      <p class="small-print" data-text="contact.smallPrint"></p>
+    </div>
+  </footer>
+
+  <script src="content/en.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
