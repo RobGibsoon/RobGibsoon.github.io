@@ -58,6 +58,9 @@ Goal: get a recruiter or hiring manager to think "I want to interview this perso
 ## Rules
 - IMPORTANT: no real patient images or clinical data from Balgrist or the echocardiography datasets. Use diagrams, architecture figures or abstract visuals.
 - No phone number or home address anywhere.
+- DECIDED: no email address on the site at all. Contact is LinkedIn only. `content/en.js` keeps
+  `email: { user: "", domain: "" }` and `js/main.js` then skips the button entirely. Don't add an
+  address back without being asked. If it is ever added, this rule applies:
 - Email is never written in plain text in the HTML or in `content/en.js`. Store it as two base64 parts (user, domain) and assemble the `mailto:` in JS on first click/focus. Link text stays readable ("Email me"); no image-of-text, no CSS reversal tricks, no `<noscript>` fallback that spells the address out.
 - Don't invent facts, numbers or grades. If something is missing, leave a `TODO:` and tell me.
 - After a visual change, tell me what to look at in the browser; don't spend tokens re-reading every file.
